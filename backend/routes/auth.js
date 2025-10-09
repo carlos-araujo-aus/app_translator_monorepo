@@ -24,7 +24,7 @@ router.post('/register', async (req, res) => {
 
         // 2. Check if registration is open
         const userCount = await User.countDocuments();
-        if (userCount >= 10) {
+        if (userCount >= 50) {
             return res.status(403).json({ message: 'User registration is temporarily closed. We have reached the maximum number of users.' });
         }
 
